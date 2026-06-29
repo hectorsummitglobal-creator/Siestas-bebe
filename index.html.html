@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Copiloto de siestas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.app { max-width: 430px; margin: 0 auto; padding: 0 0 3rem; background: #f5f5f3; min-height: 100vh; }
+
+.header { padding: 1.2rem 1rem 0.8rem; background: #fff; border-bottom: 1px solid #e5e5e3; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+.header h1 { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+.header p { font-size: 12px; color: #888; margin-top: 1px; }
+.reset-sm { background: transparent; border: 1px solid #ddd; border-radius: 7px; padding: 6px 11px; font-size: 12px; color: #666; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.reset-sm:active { background: #f0f0ee; }
+
+/* Morning card */
+.morning-card { margin: 1rem; background: #fff; border: 1px solid #e5e5e3; border-radius: 14px; padding: 1.1rem 1.2rem; }
+.morning-card h2 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 5px; }
+.morning-card p { font-size: 13px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+.morning-row { display: flex; gap: 8px; align-items: center; }
+.morning-time { padding: 10px 11px; border: 1px solid #d0d0ce; border-radius: 9px; font-size: 16px; background: #fafaf9; color: #1a1a1a; width: 115px; }
+.morning-time:focus { outline: none; border-color: #378ADD; }
+.morning-btn { flex: 1; padding: 10px 12px; background: #378ADD; color: #fff; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.morning-btn:active { background: #2a6fb5; }
+
+.morning-set { margin: 1rem 1rem 0; padding: 0.75rem 1rem; background: #E6F1FB; border-radius: 10px; border: 1px solid #B5D4F4; display: flex; align-items: center; justify-content: space-between; }
+.morning-set-left { display: flex; align-items: center; gap: 6px; }
+.morning-set-label { font-size: 13px; color: #185FA5; }
+.morning-set-time { font-size: 16px; font-weight: 700; color: #185FA5; }
+.morning-set-edit { font-size: 11px; color: #185FA5; background: transparent; border: 1px solid #378ADD; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 500; }
+
+/* Status block */
+.status-block { margin: 1rem; border-radius: 16px; padding: 1.2rem 1.3rem; border: 2px solid; }
+.sb-awake-ok    { background: #E6F1FB; border-color: #378ADD; }
+.sb-awake-warn  { background: #FFF3E0; border-color: #EF9F27; }
+.sb-awake-over  { background: #FFEBEB; border-color: #E24B4A; }
+.sb-sleeping    { background: #E1F5EE; border-color: #1D9E75; }
+.sb-idle        { background: #fff;    border-color: #e5e5e3; }
+
+.sb-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sb-phase { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ph-awake-ok   { color: #185FA5; }
+.ph-awake-warn { color: #854F0B; }
+.ph-awake-over { color: #A32D2D; }
+.ph-sleeping   { color: #0F6E56; }
+.ph-idle       { color: #999; }
+
+.sb-nap-count { font-size: 12px; color: #888; font-weight: 500; }
+.sb-timer { font-size: 58px; font-weight: 700; letter-spacing: -3px; line-height: 1; }
+.tc-blue  { color: #185FA5; }
+.tc-amber { color: #854F0B; }
+.tc-red   { color: #A32D2D; }
+.tc-green { color: #0F6E56; }
+.tc-muted { color: #333; }
+.sb-sublabel { font-size: 13px; margin-top: 6px; font-weight: 500; }
+.sl-blue  { color: #185FA5; }
+.sl-amber { color: #854F0B; }
+.sl-red   { color: #A32D2D; }
+.sl-green { color: #0F6E56; }
+.sl-muted { color: #666; }
+
+.wbar-wrap { margin-top: 12px; }
+.wbar-track { height: 7px; border-radius: 4px; background: rgba(0,0,0,0.1); overflow: hidden; }
+.wbar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+.wbar-fill-blue  { background: #378ADD; }
+.wbar-fill-amber { background: #EF9F27; }
+.wbar-fill-red   { background: #E24B4A; }
+.wbar-labels { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; font-weight: 500; }
+.wbar-labels span { color: rgba(0,0,0,0.45); }
+
+/* Copilot */
+.copilot { margin: 0 1rem 1rem; border-radius: 13px; padding: 1rem 1.15rem; }
+.cp-ok     { background: #E1F5EE; border: 1px solid #9FE1CB; }
+.cp-warn   { background: #FFF3E0; border: 1px solid #FAC775; }
+.cp-danger { background: #FFEBEB; border: 1px solid #F7C1C1; }
+.cp-info   { background: #E6F1FB; border: 1px solid #B5D4F4; }
+.cp-title  { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.cp-ok     .cp-title { color: #0F6E56; }
+.cp-warn   .cp-title { color: #854F0B; }
+.cp-danger .cp-title { color: #A32D2D; }
+.cp-info   .cp-title { color: #185FA5; }
+.cp-body { font-size: 13px; line-height: 1.55; color: #333; }
+/* FIX: hora destacada en azul oscuro para copiloto info, y colores apropiados para los demás */
+.cp-hl { font-size: 21px; font-weight: 700; margin-top: 6px; }
+.cp-ok   .cp-hl { color: #0F6E56; }
+.cp-warn .cp-hl { color: #854F0B; }
+.cp-danger .cp-hl { color: #A32D2D; }
+.cp-info .cp-hl { color: #185FA5; }
+
+/* Buttons */
+.btn-section { margin: 0 1rem 0.85rem; }
+.btn-main { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border-radius: 13px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.1s, opacity 0.1s; }
+.btn-main:active { transform: scale(0.97); opacity: 0.9; }
+.btn-sleep { background: #378ADD; color: #fff; }
+.btn-wake  { background: #1D9E75; color: #fff; }
+
+/* Manual */
+.mini-label { font-size: 11px; color: #999; margin: 0 1rem 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.manual-bar { margin: 0 1rem 1rem; display: flex; gap: 7px; align-items: center; }
+.time-input { padding: 10px 11px; border: 1px solid #d0d0ce; border-radius: 9px; font-size: 15px; background: #fff; color: #1a1a1a; width: 108px; }
+.time-input:focus { outline: none; border-color: #378ADD; }
+.mini-btn { padding: 10px 11px; background: #fff; border: 1px solid #d0d0ce; border-radius: 9px; font-size: 12px; color: #333; cursor: pointer; white-space: nowrap; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+.mini-btn:active { background: #f5f5f3; }
+
+.divider { height: 1px; background: #e5e5e3; margin: 0 1rem 1rem; }
+
+/* Timeline */
+.tl-section { margin: 0 1rem 1rem; }
+.section-title { font-size: 11px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
+.tl-row { display: flex; gap: 11px; }
+.tl-left { display: flex; flex-direction: column; align-items: center; width: 14px; flex-shrink: 0; }
+.tl-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.tl-line { width: 2px; flex: 1; min-height: 14px; margin: 3px 0; border-radius: 1px; }
+.tl-content { flex: 1; padding-bottom: 14px; }
+.tl-time { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.tl-desc { font-size: 12px; color: #777; margin-top: 2px; line-height: 1.4; }
+.tl-tag { display: inline-flex; align-items: center; font-size: 10px; padding: 3px 9px; border-radius: 10px; margin-top: 4px; font-weight: 700; }
+
+.d-sun    { background: #EF9F27; }  .l-sun    { background: #FAC775; }
+.d-green  { background: #1D9E75; }  .l-green  { background: #9FE1CB; }
+.d-blue   { background: #378ADD; }  .l-blue   { background: #B5D4F4; }
+.d-amber  { background: #EF9F27; }  .l-amber  { background: #FAC775; }
+.d-red    { background: #E24B4A; }  .l-red    { background: #F7C1C1; }
+.d-purple { background: #7F77DD; }
+.d-active { background: #378ADD; box-shadow: 0 0 0 3px #B5D4F4; }
+.d-pulse  { animation: dp 1.2s infinite; }
+@keyframes dp { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.tag-done         { background: #E1F5EE; color: #0F6E56; }
+.tag-morning      { background: #FFF3E0; color: #854F0B; }
+.tag-active       { background: #E6F1FB; color: #185FA5; }
+.tag-sleep-active { background: #E1F5EE; color: #0F6E56; }
+.tag-micro        { background: #FAECE7; color: #993C1D; }
+.tag-short        { background: #FFEBEB; color: #A32D2D; }
+.tag-night        { background: #EEEDFE; color: #3C3489; }
+.tag-warn         { background: #FFF3E0; color: #854F0B; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <h1>Copiloto de siestas</h1>
+      <p id="hdr-date"></p>
+    </div>
+    <button class="reset-sm" onclick="resetDay()"><i class="ti ti-refresh"></i> Reiniciar</button>
+  </div>
+
+  <!-- MORNING INPUT -->
+  <div id="morning-input-section">
+    <div class="morning-card">
+      <h2>¿A qué hora despertó esta mañana?</h2>
+      <p>Registra cuando abrió los ojos de la noche — desde ahí empieza la primera ventana del día.</p>
+      <div class="morning-row">
+        <input type="time" class="morning-time" id="morning-time">
+        <button class="morning-btn" onclick="setDayStart()"><i class="ti ti-sun"></i> Registrar despertar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORNING SUMMARY -->
+  <div id="morning-set-section" style="display:none;">
+    <div class="morning-set">
+      <div class="morning-set-left">
+        <i class="ti ti-sun" style="color:#185FA5;font-size:16px;"></i>
+        <span class="morning-set-label">Despertó a las</span>
+        <span class="morning-set-time" id="morning-set-time">—</span>
+      </div>
+      <button class="morning-set-edit" onclick="editDayStart()">Editar</button>
+    </div>
+  </div>
+
+  <!-- STATUS BLOCK -->
+  <div class="status-block sb-idle" id="sb" style="display:none;">
+    <div class="sb-top">
+      <span class="sb-phase ph-idle" id="sb-phase">Sin registro</span>
+      <span class="sb-nap-count" id="sb-napcount">0 siestas</span>
+    </div>
+    <div class="sb-timer tc-muted" id="sb-timer">00:00</div>
+    <div class="sb-sublabel sl-muted" id="sb-sub"></div>
+    <div class="wbar-wrap" id="wbar-wrap" style="display:none;">
+      <div class="wbar-track"><div class="wbar-fill wbar-fill-blue" id="wbar-fill" style="width:0%"></div></div>
+      <div class="wbar-labels">
+        <span id="wbar-l1">0 min</span>
+        <span id="wbar-l2">Ideal: —</span>
+        <span id="wbar-l3">Máx: —</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPILOT -->
+  <div class="copilot cp-info" id="copilot" style="display:none;">
+    <div class="cp-title" id="cp-title"></div>
+    <div class="cp-body" id="cp-body"></div>
+    <div class="cp-hl" id="cp-hl"></div>
+  </div>
+
+  <!-- ACTION BUTTON -->
+  <div class="btn-section" id="action-section" style="display:none;">
+    <button class="btn-main btn-sleep" id="main-btn" onclick="handleMain()">
+      <i class="ti ti-moon"></i> Se durmió — registrar ahora
+    </button>
+  </div>
+
+  <!-- MANUAL -->
+  <div id="manual-section" style="display:none;">
+    <div class="mini-label">O ingresa hora manualmente</div>
+    <div class="manual-bar">
+      <input type="time" class="time-input" id="manual-time">
+      <button class="mini-btn" onclick="applyManual('sleep')"><i class="ti ti-moon"></i> Se durmió</button>
+      <button class="mini-btn" onclick="applyManual('wake')"><i class="ti ti-sun"></i> Despertó</button>
+    </div>
+  </div>
+
+  <div class="divider" id="divider-tl" style="display:none;"></div>
+
+  <!-- TIMELINE -->
+  <div class="tl-section" id="tl-section" style="display:none;">
+    <div class="section-title">Lo que ha pasado hoy</div>
+    <div id="tl"></div>
+  </div>
+</div>
+
+<script>
+let S = { dayStart: null, sleeping: false, sleepStart: null, wakeTime: null, naps: [] };
+const $ = id => document.getElementById(id);
+function now() { return new Date(); }
+function clk(d) { if (!d) return '—'; return d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:true}); }
+function minDiff(a,b) { return (b-a)/60000; }
+function fmtMin(m) { m=Math.round(m); if(m<60) return m+' min'; return Math.floor(m/60)+'h '+(m%60)+'m'; }
+function addMin(d,m) { return new Date(d.getTime()+m*60000); }
+
+function getTarget() {
+  let t1=new Date(); t1.setHours(20,0,0,0);
+  let t2=new Date(); t2.setHours(21,0,0,0);
+  return { min:t1, max:t2 };
+}
+function getWD(napsDone) {
+  if (napsDone===0) return { ideal:65, max:75, label:'Primera ventana' };
+  return { ideal:90, max:105, label:'Ventana de despierto' };
+}
+function shouldShowMicro() { return now().getHours()>=17; }
+function shouldShowBath()  { return now().getHours()>=18; }
+function getCurrentWakeRef() {
+  if (S.naps.length===0 && !S.sleeping) return S.dayStart;
+  return S.wakeTime;
+}
+
+function computeState() {
+  let n=now(), t=getTarget();
+  let completedNaps=S.naps.filter(np=>np.end).length;
+  if (!S.dayStart) return { mode:'no-day', elapsed:0, wdPct:null, copilot:null };
+
+  if (S.sleeping && S.sleepStart) {
+    let sleptMin=minDiff(S.sleepStart,n);
+    let isEmergency=S.naps.length>0 && S.naps[S.naps.length-1].isMicro;
+    let minOk=isEmergency?20:45;
+    return {
+      mode:'sleeping', elapsed:sleptMin, wdPct:null,
+      sublabel:'Durmiendo desde '+clk(S.sleepStart),
+      copilot: sleptMin<minOk
+        ? {type:'info',title:'Durmiendo',body:'Lleva '+Math.round(sleptMin)+' min. '+(isEmergency?'La micro-siesta ideal es 20–30 min.':'Lo ideal es al menos 45 min.'),hl:''}
+        : sleptMin<55
+        ? {type:'ok',title:isEmergency?'Micro-siesta lista':'Ciclo completo',body:isEmergency?'Buen momento para despertarla suavemente si sigue dormida.':'Si despierta feliz y contenta, ¡la siesta terminó!',hl:''}
+        : {type:'ok',title:'Siesta larga',body:'Lleva '+fmtMin(sleptMin)+' — excelente. El día avanzará más despacio.',hl:''}
+    };
+  }
+
+  let wakeRef=getCurrentWakeRef();
+  if (!wakeRef) return {
+    mode:'idle', elapsed:0, wdPct:null,
+    copilot:{type:'info',title:'Día iniciado',body:'Registra cuando la bebé se duerma para la primera siesta.',hl:''}
+  };
+
+  let awakeMin=minDiff(wakeRef,n);
+  let wd=getWD(completedNaps);
+  let minToNight=minDiff(n,t.min);
+  let pct=Math.min(100,Math.round((awakeMin/wd.max)*100));
+  let wbarColor=awakeMin<wd.ideal?'blue':awakeMin<wd.max?'amber':'red';
+  let mode,sublabel,copilot;
+
+  if (awakeMin<wd.ideal) {
+    mode='awake-ok';
+    let left=Math.round(wd.ideal-awakeMin);
+    sublabel=wd.label+' · faltan '+left+' min para momento ideal';
+    copilot={type:'info',title:wd.label+' activa',
+      body:'Todavía no es hora de dormir. La próxima siesta debería empezar alrededor de las',
+      hl:clk(addMin(wakeRef,wd.ideal))+' – '+clk(addMin(wakeRef,wd.max))};
+  } else if (awakeMin<wd.max) {
+    mode='awake-warn';
+    sublabel='¡Momento ideal para dormir! · '+Math.round(awakeMin)+' min despierta';
+    copilot={type:'warn',title:'¡Momento ideal para dormir!',
+      body:'Ya lleva '+Math.round(awakeMin)+' min despierta. Es buen momento para iniciar la siesta.',hl:''};
+  } else {
+    mode='awake-over';
+    sublabel='Despierta '+fmtMin(awakeMin)+' — puede haber sobrecansancio';
+    copilot={type:'danger',title:'⚠ Ventana superada',
+      body:'Lleva '+fmtMin(awakeMin)+' despierta. Intenta dormirla pronto para evitar sobrecansancio.',hl:''};
+  }
+
+  if (shouldShowMicro() && minToNight>0 && !S.sleeping) {
+    let microAt=addMin(t.min,-115);
+    let minToMicro=minDiff(n,microAt);
+    if (minToMicro<=30 && minToMicro>-60) {
+      copilot={type:'danger',title:'⚠ Siesta de emergencia — ahora',body:'Para llegar bien a la noche, mete una micro-siesta de 20–30 min ahorita.',hl:'Ahorita mismo'};
+    } else if (minToMicro>30 && minToMicro<=90) {
+      copilot={type:'warn',title:'Prepara una siesta de emergencia',body:'Para llegar bien a las 8pm conviene una micro-siesta alrededor de las',hl:clk(microAt)};
+    }
+  }
+  return {mode,elapsed:awakeMin,wdPct:pct,wdIdeal:wd.ideal,wdMax:wd.max,wbarColor,sublabel,copilot};
+}
+
+const MODES={
+  'no-day':    {cls:'sb-idle',      phase:'Sin registro',            pCls:'ph-idle',      tCls:'tc-muted',sCls:'sl-muted'},
+  idle:        {cls:'sb-idle',      phase:'Primera ventana',         pCls:'ph-awake-ok',  tCls:'tc-blue', sCls:'sl-blue'},
+  sleeping:    {cls:'sb-sleeping',  phase:'Durmiendo',               pCls:'ph-sleeping',  tCls:'tc-green',sCls:'sl-green'},
+  'awake-ok':  {cls:'sb-awake-ok', phase:'Ventana de despierto',    pCls:'ph-awake-ok',  tCls:'tc-blue', sCls:'sl-blue'},
+  'awake-warn':{cls:'sb-awake-warn',phase:'Hora de dormir',          pCls:'ph-awake-warn',tCls:'tc-amber',sCls:'sl-amber'},
+  'awake-over':{cls:'sb-awake-over',phase:'¡Atención! Muy despierta',pCls:'ph-awake-over',tCls:'tc-red',  sCls:'sl-red'},
+};
+
+function updateUI() {
+  let n=now();
+  $('hdr-date').textContent=n.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  let hasDayStart=!!S.dayStart;
+  $('morning-input-section').style.display=hasDayStart?'none':'block';
+  $('morning-set-section').style.display=hasDayStart?'block':'none';
+  $('sb').style.display=hasDayStart?'block':'none';
+  $('action-section').style.display=hasDayStart?'block':'none';
+  $('manual-section').style.display=hasDayStart?'block':'none';
+  $('divider-tl').style.display=hasDayStart?'block':'none';
+  $('tl-section').style.display=hasDayStart?'block':'none';
+  if (!hasDayStart) { syncMorningTime(); return; }
+
+  $('morning-set-time').textContent=clk(S.dayStart);
+  let cs=computeState();
+  let m=MODES[cs.mode]||MODES['no-day'];
+  let completedNaps=S.naps.filter(np=>np.end).length;
+  $('sb-napcount').textContent=completedNaps+(completedNaps===1?' siesta':' siestas');
+  $('sb').className='status-block '+m.cls;
+  $('sb-phase').className='sb-phase '+m.pCls;
+  $('sb-phase').textContent=m.phase;
+  let el=Math.max(0,cs.elapsed);
+  $('sb-timer').className='sb-timer '+m.tCls;
+  $('sb-timer').textContent=String(Math.floor(el/60)).padStart(2,'0')+':'+String(Math.floor(el)%60).padStart(2,'0');
+  $('sb-sub').className='sb-sublabel '+m.sCls;
+  $('sb-sub').textContent=cs.sublabel||'';
+
+  let ww=$('wbar-wrap');
+  if (cs.wdPct!==null) {
+    ww.style.display='block';
+    let fill=$('wbar-fill');
+    fill.style.width=cs.wdPct+'%';
+    fill.className='wbar-fill wbar-fill-'+(cs.wbarColor||'blue');
+    $('wbar-l1').textContent=Math.round(cs.elapsed)+' min';
+    $('wbar-l2').textContent='Ideal: '+cs.wdIdeal+' min';
+    $('wbar-l3').textContent='Máx: '+cs.wdMax+' min';
+  } else { ww.style.display='none'; }
+
+  let cp=$('copilot');
+  if (cs.copilot) {
+    cp.style.display='block';
+    cp.className='copilot cp-'+cs.copilot.type;
+    $('cp-title').textContent=cs.copilot.title;
+    $('cp-body').textContent=cs.copilot.body;
+    $('cp-hl').textContent=cs.copilot.hl;
+  } else { cp.style.display='none'; }
+
+  let btn=$('main-btn');
+  if (S.sleeping) {
+    btn.className='btn-main btn-wake';
+    btn.innerHTML='<i class="ti ti-sun"></i> Despertó — registrar ahora';
+  } else {
+    btn.className='btn-main btn-sleep';
+    btn.innerHTML='<i class="ti ti-moon"></i> Se durmió — registrar ahora';
+  }
+  renderTimeline();
+  syncManualTime();
+}
+
+function renderTimeline() {
+  let n=now(), t=getTarget();
+  let rows=[];
+
+  rows.push({
+    dot:'d-sun',line:'l-sun',pulse:false,
+    time:clk(S.dayStart),
+    desc:'Despertó de la noche · primera ventana activa',
+    tag:'morning',tagLabel:'Inicio del día',noLine:false
+  });
+
+  S.naps.forEach((np,i)=>{
+    let isLast=i===S.naps.length-1;
+    let dur=np.end?Math.round(minDiff(np.start,np.end)):null;
+    let isActive=!np.end&&S.sleeping;
+    let isMicro=np.isMicro;
+    let isTooShort=dur!==null&&!isMicro&&dur<45;
+
+    rows.push({
+      dot:'d-green',line:'l-green',pulse:isActive,
+      time:clk(np.start)+(np.end?' – '+clk(np.end):' – ahora'),
+      desc:(isMicro?'Micro-siesta':'Siesta '+(i+1))+(dur?' · '+fmtMin(dur):isActive?' · en curso...':''),
+      tag:isActive?'sleep-active':isTooShort?'short':'done',
+      tagLabel:isActive?'Durmiendo':isTooShort?'⚠ Menos de 45 min':(isMicro?fmtMin(dur):fmtMin(dur)),
+      noLine:false
+    });
+
+    if (np.end) {
+      let wakeIsNow=isLast&&!S.sleeping;
+      rows.push({
+        dot:wakeIsNow?'d-active d-pulse':'d-blue',
+        line:'l-blue',pulse:false,
+        time:clk(np.end),
+        desc:'Despertó · ventana de despierto'+(wakeIsNow?' activa':''),
+        tag:wakeIsNow?'active':'done',
+        tagLabel:wakeIsNow?'Ahora mismo':'Completada',
+        noLine:false
+      });
+    }
+
+    if (isLast) {
+      if (!S.sleeping&&shouldShowMicro()) {
+        let microAt=addMin(t.min,-115);
+        let minToMicro=minDiff(n,microAt);
+        if (minToMicro<=90&&minToMicro>-120) {
+          let isPast=n>microAt;
+          rows.push({
+            dot:isPast?'d-red':'d-amber',
+            line:isPast?'l-red':'l-amber',
+            pulse:!isPast,
+            time:clk(microAt),
+            desc:'Siesta de emergencia (20–30 min)',
+            tag:isPast?'warn':'micro',
+            tagLabel:isPast?'¡Ya pasó!':'Pendiente',
+            noLine:false
+          });
+        }
+      }
+      if (shouldShowBath()) {
+        rows.push({
+          dot:'d-purple',line:'',pulse:false,
+          time:clk(addMin(t.min,-50))+' · Baño',
+          desc:'Dormir entre '+clk(t.min)+' – '+clk(t.max),
+          tag:'night',tagLabel:'Meta de noche',noLine:true
+        });
+      }
+    }
+  });
+
+  if (S.naps.length===0) {
+    if (shouldShowMicro()) {
+      let microAt=addMin(t.min,-115);
+      let minToMicro=minDiff(n,microAt);
+      if (minToMicro<=90&&minToMicro>-120) {
+        let isPast=n>microAt;
+        rows.push({dot:isPast?'d-red':'d-amber',line:isPast?'l-red':'l-amber',pulse:!isPast,
+          time:clk(microAt),desc:'Siesta de emergencia (20–30 min)',
+          tag:isPast?'warn':'micro',tagLabel:isPast?'¡Ya pasó!':'Pendiente',noLine:false});
+      }
+    }
+    if (shouldShowBath()) {
+      rows.push({dot:'d-purple',line:'',pulse:false,
+        time:clk(addMin(t.min,-50))+' · Baño',desc:'Dormir entre '+clk(t.min)+' – '+clk(t.max),
+        tag:'night',tagLabel:'Meta de noche',noLine:true});
+    }
+  }
+
+  let html='';
+  rows.forEach(r=>{
+    html+=`<div class="tl-row">
+      <div class="tl-left">
+        <div class="tl-dot ${r.dot}${r.pulse?' d-pulse':''}"></div>
+        ${r.noLine?'':`<div class="tl-line ${r.line||''}"></div>`}
+      </div>
+      <div class="tl-content">
+        <div class="tl-time">${r.time}</div>
+        <div class="tl-desc">${r.desc}</div>
+        <span class="tl-tag tag-${r.tag}">${r.tagLabel}</span>
+      </div>
+    </div>`;
+  });
+  $('tl').innerHTML=html;
+}
+
+function setDayStart() {
+  let val=$('morning-time').value;
+  if (!val) return;
+  let [h,m]=val.split(':').map(Number);
+  let d=new Date(); d.setHours(h,m,0,0);
+  S.dayStart=d; S.wakeTime=null;
+  updateUI();
+}
+function editDayStart() { S.dayStart=null; updateUI(); }
+function handleMain() {
+  let n=now();
+  if (S.sleeping) {
+    if (S.naps.length) S.naps[S.naps.length-1].end=n;
+    S.sleeping=false; S.wakeTime=n;
+  } else {
+    S.sleepStart=n; S.sleeping=true;
+    S.naps.push({start:n,end:null,isMicro:false});
+  }
+  updateUI();
+}
+function applyManual(type) {
+  let val=$('manual-time').value;
+  if (!val) return;
+  let [h,m]=val.split(':').map(Number);
+  let d=new Date(); d.setHours(h,m,0,0);
+  if (type==='sleep') {
+    S.sleepStart=d; S.sleeping=true;
+    S.naps.push({start:d,end:null,isMicro:false});
+  } else {
+    if (S.sleeping&&S.naps.length) S.naps[S.naps.length-1].end=d;
+    S.sleeping=false; S.wakeTime=d;
+  }
+  updateUI();
+}
+function syncMorningTime() {
+  let n=now();
+  $('morning-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+}
+function syncManualTime() {
+  let n=now();
+  $('manual-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+}
+function resetDay() {
+  if (!confirm('¿Reiniciar el día?')) return;
+  S={dayStart:null,sleeping:false,sleepStart:null,wakeTime:null,naps:[]};
+  updateUI();
+}
+
+syncMorningTime();
+updateUI();
+setInterval(updateUI,15000);
+</script>
+</body>
+</html>
