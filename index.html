@@ -9,14 +9,15 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .app { max-width: 430px; margin: 0 auto; padding: 0 0 3rem; background: #f5f5f3; min-height: 100vh; }
-
 .header { padding: 1.2rem 1rem 0.8rem; background: #fff; border-bottom: 1px solid #e5e5e3; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
 .header h1 { font-size: 18px; font-weight: 600; color: #1a1a1a; }
 .header p { font-size: 12px; color: #888; margin-top: 1px; }
+.header-right { display: flex; align-items: center; gap: 8px; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; flex-shrink: 0; }
+.sync-dot.ok { background: #1D9E75; }
+.sync-dot.err { background: #E24B4A; }
+.sync-dot.loading { background: #EF9F27; animation: dp 1s infinite; }
 .reset-sm { background: transparent; border: 1px solid #ddd; border-radius: 7px; padding: 6px 11px; font-size: 12px; color: #666; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-.reset-sm:active { background: #f0f0ee; }
-
-/* Morning card */
 .morning-card { margin: 1rem; background: #fff; border: 1px solid #e5e5e3; border-radius: 14px; padding: 1.1rem 1.2rem; }
 .morning-card h2 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 5px; }
 .morning-card p { font-size: 13px; color: #666; margin-bottom: 12px; line-height: 1.5; }
@@ -24,90 +25,50 @@ html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, 
 .morning-time { padding: 10px 11px; border: 1px solid #d0d0ce; border-radius: 9px; font-size: 16px; background: #fafaf9; color: #1a1a1a; width: 115px; }
 .morning-time:focus { outline: none; border-color: #378ADD; }
 .morning-btn { flex: 1; padding: 10px 12px; background: #378ADD; color: #fff; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.morning-btn:active { background: #2a6fb5; }
-
 .morning-set { margin: 1rem 1rem 0; padding: 0.75rem 1rem; background: #E6F1FB; border-radius: 10px; border: 1px solid #B5D4F4; display: flex; align-items: center; justify-content: space-between; }
 .morning-set-left { display: flex; align-items: center; gap: 6px; }
 .morning-set-label { font-size: 13px; color: #185FA5; }
 .morning-set-time { font-size: 16px; font-weight: 700; color: #185FA5; }
 .morning-set-edit { font-size: 11px; color: #185FA5; background: transparent; border: 1px solid #378ADD; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 500; }
-
-/* Status block */
 .status-block { margin: 1rem; border-radius: 16px; padding: 1.2rem 1.3rem; border: 2px solid; }
-.sb-awake-ok    { background: #E6F1FB; border-color: #378ADD; }
-.sb-awake-warn  { background: #FFF3E0; border-color: #EF9F27; }
-.sb-awake-over  { background: #FFEBEB; border-color: #E24B4A; }
-.sb-sleeping    { background: #E1F5EE; border-color: #1D9E75; }
-.sb-idle        { background: #fff;    border-color: #e5e5e3; }
-
+.sb-awake-ok  { background: #E6F1FB; border-color: #378ADD; }
+.sb-awake-warn{ background: #FFF3E0; border-color: #EF9F27; }
+.sb-awake-over{ background: #FFEBEB; border-color: #E24B4A; }
+.sb-sleeping  { background: #E1F5EE; border-color: #1D9E75; }
+.sb-idle      { background: #fff;    border-color: #e5e5e3; }
 .sb-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .sb-phase { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.ph-awake-ok   { color: #185FA5; }
-.ph-awake-warn { color: #854F0B; }
-.ph-awake-over { color: #A32D2D; }
-.ph-sleeping   { color: #0F6E56; }
-.ph-idle       { color: #999; }
-
+.ph-awake-ok { color: #185FA5; } .ph-awake-warn { color: #854F0B; } .ph-awake-over { color: #A32D2D; } .ph-sleeping { color: #0F6E56; } .ph-idle { color: #999; }
 .sb-nap-count { font-size: 12px; color: #888; font-weight: 500; }
 .sb-timer { font-size: 58px; font-weight: 700; letter-spacing: -3px; line-height: 1; }
-.tc-blue  { color: #185FA5; }
-.tc-amber { color: #854F0B; }
-.tc-red   { color: #A32D2D; }
-.tc-green { color: #0F6E56; }
-.tc-muted { color: #333; }
+.tc-blue { color: #185FA5; } .tc-amber { color: #854F0B; } .tc-red { color: #A32D2D; } .tc-green { color: #0F6E56; } .tc-muted { color: #333; }
 .sb-sublabel { font-size: 13px; margin-top: 6px; font-weight: 500; }
-.sl-blue  { color: #185FA5; }
-.sl-amber { color: #854F0B; }
-.sl-red   { color: #A32D2D; }
-.sl-green { color: #0F6E56; }
-.sl-muted { color: #666; }
-
+.sl-blue { color: #185FA5; } .sl-amber { color: #854F0B; } .sl-red { color: #A32D2D; } .sl-green { color: #0F6E56; } .sl-muted { color: #666; }
 .wbar-wrap { margin-top: 12px; }
 .wbar-track { height: 7px; border-radius: 4px; background: rgba(0,0,0,0.1); overflow: hidden; }
 .wbar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
-.wbar-fill-blue  { background: #378ADD; }
-.wbar-fill-amber { background: #EF9F27; }
-.wbar-fill-red   { background: #E24B4A; }
-.wbar-labels { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; font-weight: 500; }
-.wbar-labels span { color: rgba(0,0,0,0.45); }
-
-/* Copilot */
+.wbar-fill-blue { background: #378ADD; } .wbar-fill-amber { background: #EF9F27; } .wbar-fill-red { background: #E24B4A; }
+.wbar-labels { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; font-weight: 500; color: rgba(0,0,0,0.45); }
 .copilot { margin: 0 1rem 1rem; border-radius: 13px; padding: 1rem 1.15rem; }
-.cp-ok     { background: #E1F5EE; border: 1px solid #9FE1CB; }
-.cp-warn   { background: #FFF3E0; border: 1px solid #FAC775; }
-.cp-danger { background: #FFEBEB; border: 1px solid #F7C1C1; }
-.cp-info   { background: #E6F1FB; border: 1px solid #B5D4F4; }
-.cp-title  { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-.cp-ok     .cp-title { color: #0F6E56; }
-.cp-warn   .cp-title { color: #854F0B; }
-.cp-danger .cp-title { color: #A32D2D; }
-.cp-info   .cp-title { color: #185FA5; }
+.cp-ok    { background: #E1F5EE; border: 1px solid #9FE1CB; }
+.cp-warn  { background: #FFF3E0; border: 1px solid #FAC775; }
+.cp-danger{ background: #FFEBEB; border: 1px solid #F7C1C1; }
+.cp-info  { background: #E6F1FB; border: 1px solid #B5D4F4; }
+.cp-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.cp-ok .cp-title { color: #0F6E56; } .cp-warn .cp-title { color: #854F0B; } .cp-danger .cp-title { color: #A32D2D; } .cp-info .cp-title { color: #185FA5; }
 .cp-body { font-size: 13px; line-height: 1.55; color: #333; }
-/* FIX: hora destacada en azul oscuro para copiloto info, y colores apropiados para los demás */
 .cp-hl { font-size: 21px; font-weight: 700; margin-top: 6px; }
-.cp-ok   .cp-hl { color: #0F6E56; }
-.cp-warn .cp-hl { color: #854F0B; }
-.cp-danger .cp-hl { color: #A32D2D; }
-.cp-info .cp-hl { color: #185FA5; }
-
-/* Buttons */
+.cp-ok .cp-hl { color: #0F6E56; } .cp-warn .cp-hl { color: #854F0B; } .cp-danger .cp-hl { color: #A32D2D; } .cp-info .cp-hl { color: #185FA5; }
 .btn-section { margin: 0 1rem 0.85rem; }
-.btn-main { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border-radius: 13px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.1s, opacity 0.1s; }
-.btn-main:active { transform: scale(0.97); opacity: 0.9; }
-.btn-sleep { background: #378ADD; color: #fff; }
-.btn-wake  { background: #1D9E75; color: #fff; }
-
-/* Manual */
+.btn-main { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border-radius: 13px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.1s; }
+.btn-main:active { transform: scale(0.97); }
+.btn-sleep { background: #378ADD; color: #fff; } .btn-wake { background: #1D9E75; color: #fff; }
 .mini-label { font-size: 11px; color: #999; margin: 0 1rem 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
 .manual-bar { margin: 0 1rem 1rem; display: flex; gap: 7px; align-items: center; }
 .time-input { padding: 10px 11px; border: 1px solid #d0d0ce; border-radius: 9px; font-size: 15px; background: #fff; color: #1a1a1a; width: 108px; }
 .time-input:focus { outline: none; border-color: #378ADD; }
 .mini-btn { padding: 10px 11px; background: #fff; border: 1px solid #d0d0ce; border-radius: 9px; font-size: 12px; color: #333; cursor: pointer; white-space: nowrap; font-weight: 500; display: flex; align-items: center; gap: 5px; }
-.mini-btn:active { background: #f5f5f3; }
-
 .divider { height: 1px; background: #e5e5e3; margin: 0 1rem 1rem; }
-
-/* Timeline */
 .tl-section { margin: 0 1rem 1rem; }
 .section-title { font-size: 11px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
 .tl-row { display: flex; gap: 11px; }
@@ -118,38 +79,53 @@ html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, 
 .tl-time { font-size: 13px; font-weight: 600; color: #1a1a1a; }
 .tl-desc { font-size: 12px; color: #777; margin-top: 2px; line-height: 1.4; }
 .tl-tag { display: inline-flex; align-items: center; font-size: 10px; padding: 3px 9px; border-radius: 10px; margin-top: 4px; font-weight: 700; }
-
-.d-sun    { background: #EF9F27; }  .l-sun    { background: #FAC775; }
-.d-green  { background: #1D9E75; }  .l-green  { background: #9FE1CB; }
-.d-blue   { background: #378ADD; }  .l-blue   { background: #B5D4F4; }
-.d-amber  { background: #EF9F27; }  .l-amber  { background: #FAC775; }
-.d-red    { background: #E24B4A; }  .l-red    { background: #F7C1C1; }
+.d-sun { background: #EF9F27; } .l-sun { background: #FAC775; }
+.d-green { background: #1D9E75; } .l-green { background: #9FE1CB; }
+.d-blue { background: #378ADD; } .l-blue { background: #B5D4F4; }
+.d-amber { background: #EF9F27; } .l-amber { background: #FAC775; }
+.d-red { background: #E24B4A; } .l-red { background: #F7C1C1; }
 .d-purple { background: #7F77DD; }
 .d-active { background: #378ADD; box-shadow: 0 0 0 3px #B5D4F4; }
-.d-pulse  { animation: dp 1.2s infinite; }
+.d-pulse { animation: dp 1.2s infinite; }
 @keyframes dp { 0%,100%{opacity:1} 50%{opacity:.25} }
-
-.tag-done         { background: #E1F5EE; color: #0F6E56; }
-.tag-morning      { background: #FFF3E0; color: #854F0B; }
-.tag-active       { background: #E6F1FB; color: #185FA5; }
+.tag-done { background: #E1F5EE; color: #0F6E56; }
+.tag-morning { background: #FFF3E0; color: #854F0B; }
+.tag-active { background: #E6F1FB; color: #185FA5; }
 .tag-sleep-active { background: #E1F5EE; color: #0F6E56; }
-.tag-micro        { background: #FAECE7; color: #993C1D; }
-.tag-short        { background: #FFEBEB; color: #A32D2D; }
-.tag-night        { background: #EEEDFE; color: #3C3489; }
-.tag-warn         { background: #FFF3E0; color: #854F0B; }
+.tag-micro { background: #FAECE7; color: #993C1D; }
+.tag-short { background: #FFEBEB; color: #A32D2D; }
+.tag-night { background: #EEEDFE; color: #3C3489; }
+.tag-warn { background: #FFF3E0; color: #854F0B; }
+.loading-screen { position: fixed; inset: 0; background: #f5f5f3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 100; }
+.loading-screen p { font-size: 14px; color: #888; }
+.spinner { width: 32px; height: 32px; border: 3px solid #e5e5e3; border-top-color: #378ADD; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Rescue card */
+.rescue-card { margin: 0 1rem 1rem; background: #FFEBEB; border: 1.5px solid #E24B4A; border-radius: 13px; padding: 1rem 1.15rem; }
+.rescue-title { font-size: 13px; font-weight: 700; color: #A32D2D; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.rescue-body { font-size: 13px; color: #333; line-height: 1.5; margin-bottom: 10px; }
+.rescue-timer { font-size: 22px; font-weight: 700; color: #A32D2D; margin-bottom: 10px; }
+.rescue-btn { width: 100%; padding: 12px; background: #E24B4A; color: #fff; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.rescue-btn:active { opacity: 0.85; }
+.rescue-ok { background: #FFF3E0; border-color: #EF9F27; }
+.rescue-ok .rescue-title { color: #854F0B; }
+.rescue-ok .rescue-timer { color: #854F0B; }
+.rescue-ok .rescue-btn { background: #EF9F27; }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="loading-screen" id="loading-screen">
+  <div class="spinner"></div>
+  <p>Conectando...</p>
+</div>
+<div class="app" id="main-app" style="display:none;">
   <div class="header">
-    <div>
-      <h1>Copiloto de siestas</h1>
-      <p id="hdr-date"></p>
+    <div><h1>Copiloto de siestas</h1><p id="hdr-date"></p></div>
+    <div class="header-right">
+      <div class="sync-dot loading" id="sync-dot" title="Sincronización"></div>
+      <button class="reset-sm" onclick="resetDay()"><i class="ti ti-refresh"></i> Reiniciar</button>
     </div>
-    <button class="reset-sm" onclick="resetDay()"><i class="ti ti-refresh"></i> Reiniciar</button>
   </div>
-
-  <!-- MORNING INPUT -->
   <div id="morning-input-section">
     <div class="morning-card">
       <h2>¿A qué hora despertó esta mañana?</h2>
@@ -160,8 +136,6 @@ html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, 
       </div>
     </div>
   </div>
-
-  <!-- MORNING SUMMARY -->
   <div id="morning-set-section" style="display:none;">
     <div class="morning-set">
       <div class="morning-set-left">
@@ -172,8 +146,6 @@ html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, 
       <button class="morning-set-edit" onclick="editDayStart()">Editar</button>
     </div>
   </div>
-
-  <!-- STATUS BLOCK -->
   <div class="status-block sb-idle" id="sb" style="display:none;">
     <div class="sb-top">
       <span class="sb-phase ph-idle" id="sb-phase">Sin registro</span>
@@ -183,29 +155,22 @@ html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, 
     <div class="sb-sublabel sl-muted" id="sb-sub"></div>
     <div class="wbar-wrap" id="wbar-wrap" style="display:none;">
       <div class="wbar-track"><div class="wbar-fill wbar-fill-blue" id="wbar-fill" style="width:0%"></div></div>
-      <div class="wbar-labels">
-        <span id="wbar-l1">0 min</span>
-        <span id="wbar-l2">Ideal: —</span>
-        <span id="wbar-l3">Máx: —</span>
-      </div>
+      <div class="wbar-labels"><span id="wbar-l1">0 min</span><span id="wbar-l2">Ideal: —</span><span id="wbar-l3">Máx: —</span></div>
     </div>
   </div>
-
-  <!-- COPILOT -->
   <div class="copilot cp-info" id="copilot" style="display:none;">
     <div class="cp-title" id="cp-title"></div>
     <div class="cp-body" id="cp-body"></div>
     <div class="cp-hl" id="cp-hl"></div>
   </div>
-
-  <!-- ACTION BUTTON -->
+  <!-- RESCUE CARD — shown when last nap was short -->
+  <div id="rescue-card" style="display:none;">
+  </div>
   <div class="btn-section" id="action-section" style="display:none;">
     <button class="btn-main btn-sleep" id="main-btn" onclick="handleMain()">
       <i class="ti ti-moon"></i> Se durmió — registrar ahora
     </button>
   </div>
-
-  <!-- MANUAL -->
   <div id="manual-section" style="display:none;">
     <div class="mini-label">O ingresa hora manualmente</div>
     <div class="manual-bar">
@@ -214,328 +179,223 @@ html, body { min-height: 100%; background: #f5f5f3; font-family: -apple-system, 
       <button class="mini-btn" onclick="applyManual('wake')"><i class="ti ti-sun"></i> Despertó</button>
     </div>
   </div>
-
   <div class="divider" id="divider-tl" style="display:none;"></div>
-
-  <!-- TIMELINE -->
   <div class="tl-section" id="tl-section" style="display:none;">
     <div class="section-title">Lo que ha pasado hoy</div>
     <div id="tl"></div>
   </div>
 </div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, onValue, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
-<script>
-let S = { dayStart: null, sleeping: false, sleepStart: null, wakeTime: null, naps: [] };
+const app = initializeApp({ databaseURL: "https://siestas-bebe-default-rtdb.firebaseio.com" });
+const db = getDatabase(app);
+
+function todayKey() {
+  let d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+let S = { dayStart:null, sleeping:false, sleepStart:null, wakeTime:null, naps:[] };
+let saving = false;
 const $ = id => document.getElementById(id);
-function now() { return new Date(); }
-function clk(d) { if (!d) return '—'; return d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:true}); }
-function minDiff(a,b) { return (b-a)/60000; }
-function fmtMin(m) { m=Math.round(m); if(m<60) return m+' min'; return Math.floor(m/60)+'h '+(m%60)+'m'; }
-function addMin(d,m) { return new Date(d.getTime()+m*60000); }
+const now = () => new Date();
+const clk = d => { if(!d) return '—'; return new Date(d).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:true}); };
+const minDiff = (a,b) => (new Date(b).getTime()-new Date(a).getTime())/60000;
+const fmtMin = m => { m=Math.round(m); return m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m'; };
+const addMin = (ts,m) => new Date(new Date(ts).getTime()+m*60000);
 
 function getTarget() {
   let t1=new Date(); t1.setHours(20,0,0,0);
   let t2=new Date(); t2.setHours(21,0,0,0);
-  return { min:t1, max:t2 };
+  return {min:t1.getTime(),max:t2.getTime()};
 }
-function getWD(napsDone) {
-  if (napsDone===0) return { ideal:65, max:75, label:'Primera ventana' };
-  return { ideal:90, max:105, label:'Ventana de despierto' };
+const getWD = n => n===0?{ideal:65,max:75,label:'Primera ventana'}:{ideal:90,max:105,label:'Ventana de despierto'};
+const getWDShort = () => ({ideal:45,max:55,label:'Ventana acortada (siesta corta)'});
+const shouldShowMicro = () => now().getHours()>=17;
+const shouldShowBath  = () => now().getHours()>=18;
+const getCurrentWakeRef = () => (!S.naps||S.naps.length===0)&&!S.sleeping ? S.dayStart : S.wakeTime;
+
+// Returns last completed non-micro nap if it was short (<45 min) and rescue window still open
+function getShortNapState() {
+  if (!S.naps || S.naps.length === 0) return null;
+  if (S.sleeping) return null;
+  let last = S.naps[S.naps.length - 1];
+  if (!last.end || last.isMicro) return null;
+  if (S.shortNapHandled) return null; // already acted on
+  let dur = (new Date(last.end).getTime() - new Date(last.start).getTime()) / 60000;
+  if (dur >= 45) return null;
+  let minSinceWake = (now().getTime() - new Date(last.end).getTime()) / 60000;
+  return { dur: Math.round(dur), minSinceWake, rescueOver: minSinceWake >= 12 };
 }
-function shouldShowMicro() { return now().getHours()>=17; }
-function shouldShowBath()  { return now().getHours()>=18; }
-function getCurrentWakeRef() {
-  if (S.naps.length===0 && !S.sleeping) return S.dayStart;
-  return S.wakeTime;
+
+async function saveState() {
+  if(saving) return; saving=true; setSyncDot('loading');
+  try { await set(ref(db,'dias/'+todayKey()),S); setSyncDot('ok'); }
+  catch(e) { setSyncDot('err'); }
+  saving=false;
 }
+function setSyncDot(s) { $('sync-dot').className='sync-dot '+s; }
+
+onValue(ref(db,'dias/'+todayKey()), snap => {
+  $('loading-screen').style.display='none';
+  $('main-app').style.display='block';
+  setSyncDot('ok');
+  S = snap.val() || {dayStart:null,sleeping:false,sleepStart:null,wakeTime:null,naps:[]};
+  if(!S.naps) S.naps=[];
+  updateUI();
+}, () => { setSyncDot('err'); $('loading-screen').style.display='none'; $('main-app').style.display='block'; });
 
 function computeState() {
-  let n=now(), t=getTarget();
-  let completedNaps=S.naps.filter(np=>np.end).length;
-  if (!S.dayStart) return { mode:'no-day', elapsed:0, wdPct:null, copilot:null };
-
-  if (S.sleeping && S.sleepStart) {
-    let sleptMin=minDiff(S.sleepStart,n);
-    let isEmergency=S.naps.length>0 && S.naps[S.naps.length-1].isMicro;
-    let minOk=isEmergency?20:45;
-    return {
-      mode:'sleeping', elapsed:sleptMin, wdPct:null,
-      sublabel:'Durmiendo desde '+clk(S.sleepStart),
-      copilot: sleptMin<minOk
-        ? {type:'info',title:'Durmiendo',body:'Lleva '+Math.round(sleptMin)+' min. '+(isEmergency?'La micro-siesta ideal es 20–30 min.':'Lo ideal es al menos 45 min.'),hl:''}
-        : sleptMin<55
-        ? {type:'ok',title:isEmergency?'Micro-siesta lista':'Ciclo completo',body:isEmergency?'Buen momento para despertarla suavemente si sigue dormida.':'Si despierta feliz y contenta, ¡la siesta terminó!',hl:''}
-        : {type:'ok',title:'Siesta larga',body:'Lleva '+fmtMin(sleptMin)+' — excelente. El día avanzará más despacio.',hl:''}
-    };
+  let n=now().getTime(), t=getTarget();
+  let done=(S.naps||[]).filter(x=>x.end).length;
+  if(!S.dayStart) return {mode:'no-day',elapsed:0,wdPct:null,copilot:null};
+  if(S.sleeping&&S.sleepStart) {
+    let sm=(n-new Date(S.sleepStart).getTime())/60000;
+    let isM=S.naps&&S.naps.length>0&&S.naps[S.naps.length-1].isMicro;
+    return {mode:'sleeping',elapsed:sm,wdPct:null,sublabel:'Durmiendo desde '+clk(S.sleepStart),
+      copilot:sm<(isM?20:45)?{type:'info',title:'Durmiendo',body:'Lleva '+Math.round(sm)+' min. '+(isM?'La micro-siesta ideal es 20–30 min.':'Lo ideal es al menos 45 min.'),hl:''}
+        :sm<55?{type:'ok',title:isM?'Micro-siesta lista':'Ciclo completo',body:isM?'Buen momento para despertarla suavemente.':'Si despierta feliz y contenta, ¡la siesta terminó!',hl:''}
+        :{type:'ok',title:'Siesta larga',body:'Lleva '+fmtMin(sm)+' — excelente.',hl:''}};
   }
-
-  let wakeRef=getCurrentWakeRef();
-  if (!wakeRef) return {
-    mode:'idle', elapsed:0, wdPct:null,
-    copilot:{type:'info',title:'Día iniciado',body:'Registra cuando la bebé se duerma para la primera siesta.',hl:''}
-  };
-
-  let awakeMin=minDiff(wakeRef,n);
-  let wd=getWD(completedNaps);
-  let minToNight=minDiff(n,t.min);
-  let pct=Math.min(100,Math.round((awakeMin/wd.max)*100));
-  let wbarColor=awakeMin<wd.ideal?'blue':awakeMin<wd.max?'amber':'red';
+  let wr=getCurrentWakeRef();
+  if(!wr) return {mode:'idle',elapsed:0,wdPct:null,copilot:{type:'info',title:'Día iniciado',body:'Registra cuando la bebé se duerma para la primera siesta.',hl:''}};
+  let am=(n-new Date(wr).getTime())/60000;
+  let wd = S.shortNapWindow ? getWDShort() : getWD(done);
+  let mn=(t.min-n)/60000;
+  let pct=Math.min(100,Math.round((am/wd.max)*100));
+  let wc=am<wd.ideal?'blue':am<wd.max?'amber':'red';
   let mode,sublabel,copilot;
-
-  if (awakeMin<wd.ideal) {
-    mode='awake-ok';
-    let left=Math.round(wd.ideal-awakeMin);
-    sublabel=wd.label+' · faltan '+left+' min para momento ideal';
-    copilot={type:'info',title:wd.label+' activa',
-      body:'Todavía no es hora de dormir. La próxima siesta debería empezar alrededor de las',
-      hl:clk(addMin(wakeRef,wd.ideal))+' – '+clk(addMin(wakeRef,wd.max))};
-  } else if (awakeMin<wd.max) {
-    mode='awake-warn';
-    sublabel='¡Momento ideal para dormir! · '+Math.round(awakeMin)+' min despierta';
-    copilot={type:'warn',title:'¡Momento ideal para dormir!',
-      body:'Ya lleva '+Math.round(awakeMin)+' min despierta. Es buen momento para iniciar la siesta.',hl:''};
+  if(am<wd.ideal){
+    mode='awake-ok'; sublabel=wd.label+' · faltan '+Math.round(wd.ideal-am)+' min para momento ideal';
+    copilot={type:'info',title:wd.label+' activa',body:'Todavía no es hora de dormir. La próxima siesta debería empezar alrededor de las',hl:clk(addMin(wr,wd.ideal))+' – '+clk(addMin(wr,wd.max))};
+  } else if(am<wd.max){
+    mode='awake-warn'; sublabel='¡Momento ideal para dormir! · '+Math.round(am)+' min despierta';
+    copilot={type:'warn',title:'¡Momento ideal para dormir!',body:'Ya lleva '+Math.round(am)+' min despierta. Es buen momento para iniciar la siesta.',hl:''};
   } else {
-    mode='awake-over';
-    sublabel='Despierta '+fmtMin(awakeMin)+' — puede haber sobrecansancio';
-    copilot={type:'danger',title:'⚠ Ventana superada',
-      body:'Lleva '+fmtMin(awakeMin)+' despierta. Intenta dormirla pronto para evitar sobrecansancio.',hl:''};
+    mode='awake-over'; sublabel='Despierta '+fmtMin(am)+' — puede haber sobrecansancio';
+    copilot={type:'danger',title:'⚠ Ventana superada',body:'Lleva '+fmtMin(am)+' despierta. Intenta dormirla pronto.',hl:''};
   }
-
-  if (shouldShowMicro() && minToNight>0 && !S.sleeping) {
-    let microAt=addMin(t.min,-115);
-    let minToMicro=minDiff(n,microAt);
-    if (minToMicro<=30 && minToMicro>-60) {
-      copilot={type:'danger',title:'⚠ Siesta de emergencia — ahora',body:'Para llegar bien a la noche, mete una micro-siesta de 20–30 min ahorita.',hl:'Ahorita mismo'};
-    } else if (minToMicro>30 && minToMicro<=90) {
-      copilot={type:'warn',title:'Prepara una siesta de emergencia',body:'Para llegar bien a las 8pm conviene una micro-siesta alrededor de las',hl:clk(microAt)};
-    }
+  if(shouldShowMicro()&&mn>0&&!S.sleeping){
+    let ma=addMin(t.min,-115).getTime(), mtm=(ma-n)/60000;
+    if(mtm<=30&&mtm>-60) copilot={type:'danger',title:'⚠ Siesta de emergencia — ahora',body:'Mete una micro-siesta de 20–30 min ahorita.',hl:'Ahorita mismo'};
+    else if(mtm>30&&mtm<=90) copilot={type:'warn',title:'Prepara una siesta de emergencia',body:'Para llegar bien a las 8pm conviene una micro-siesta alrededor de las',hl:clk(ma)};
   }
-  return {mode,elapsed:awakeMin,wdPct:pct,wdIdeal:wd.ideal,wdMax:wd.max,wbarColor,sublabel,copilot};
+  return {mode,elapsed:am,wdPct:pct,wdIdeal:wd.ideal,wdMax:wd.max,wbarColor:wc,sublabel,copilot};
 }
 
 const MODES={
-  'no-day':    {cls:'sb-idle',      phase:'Sin registro',            pCls:'ph-idle',      tCls:'tc-muted',sCls:'sl-muted'},
-  idle:        {cls:'sb-idle',      phase:'Primera ventana',         pCls:'ph-awake-ok',  tCls:'tc-blue', sCls:'sl-blue'},
-  sleeping:    {cls:'sb-sleeping',  phase:'Durmiendo',               pCls:'ph-sleeping',  tCls:'tc-green',sCls:'sl-green'},
-  'awake-ok':  {cls:'sb-awake-ok', phase:'Ventana de despierto',    pCls:'ph-awake-ok',  tCls:'tc-blue', sCls:'sl-blue'},
-  'awake-warn':{cls:'sb-awake-warn',phase:'Hora de dormir',          pCls:'ph-awake-warn',tCls:'tc-amber',sCls:'sl-amber'},
-  'awake-over':{cls:'sb-awake-over',phase:'¡Atención! Muy despierta',pCls:'ph-awake-over',tCls:'tc-red',  sCls:'sl-red'},
+  'no-day':{cls:'sb-idle',phase:'Sin registro',pCls:'ph-idle',tCls:'tc-muted',sCls:'sl-muted'},
+  idle:{cls:'sb-idle',phase:'Primera ventana',pCls:'ph-awake-ok',tCls:'tc-blue',sCls:'sl-blue'},
+  sleeping:{cls:'sb-sleeping',phase:'Durmiendo',pCls:'ph-sleeping',tCls:'tc-green',sCls:'sl-green'},
+  'awake-ok':{cls:'sb-awake-ok',phase:'Ventana de despierto',pCls:'ph-awake-ok',tCls:'tc-blue',sCls:'sl-blue'},
+  'awake-warn':{cls:'sb-awake-warn',phase:'Hora de dormir',pCls:'ph-awake-warn',tCls:'tc-amber',sCls:'sl-amber'},
+  'awake-over':{cls:'sb-awake-over',phase:'¡Atención! Muy despierta',pCls:'ph-awake-over',tCls:'tc-red',sCls:'sl-red'},
 };
 
-function updateUI() {
+function updateUI(){
   let n=now();
   $('hdr-date').textContent=n.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
-  let hasDayStart=!!S.dayStart;
-  $('morning-input-section').style.display=hasDayStart?'none':'block';
-  $('morning-set-section').style.display=hasDayStart?'block':'none';
-  $('sb').style.display=hasDayStart?'block':'none';
-  $('action-section').style.display=hasDayStart?'block':'none';
-  $('manual-section').style.display=hasDayStart?'block':'none';
-  $('divider-tl').style.display=hasDayStart?'block':'none';
-  $('tl-section').style.display=hasDayStart?'block':'none';
-  if (!hasDayStart) { syncMorningTime(); return; }
-
+  let has=!!S.dayStart;
+  ['morning-input-section'].forEach(id=>$(id).style.display=has?'none':'block');
+  ['morning-set-section','sb','action-section','manual-section','divider-tl','tl-section'].forEach(id=>$(id).style.display=has?'block':'none');
+  if(!has){syncMorningTime();return;}
   $('morning-set-time').textContent=clk(S.dayStart);
-  let cs=computeState();
-  let m=MODES[cs.mode]||MODES['no-day'];
-  let completedNaps=S.naps.filter(np=>np.end).length;
-  $('sb-napcount').textContent=completedNaps+(completedNaps===1?' siesta':' siestas');
+  let cs=computeState(), m=MODES[cs.mode]||MODES['no-day'];
+  let done=(S.naps||[]).filter(x=>x.end).length;
+  $('sb-napcount').textContent=done+(done===1?' siesta':' siestas');
   $('sb').className='status-block '+m.cls;
-  $('sb-phase').className='sb-phase '+m.pCls;
-  $('sb-phase').textContent=m.phase;
+  $('sb-phase').className='sb-phase '+m.pCls; $('sb-phase').textContent=m.phase;
   let el=Math.max(0,cs.elapsed);
   $('sb-timer').className='sb-timer '+m.tCls;
   $('sb-timer').textContent=String(Math.floor(el/60)).padStart(2,'0')+':'+String(Math.floor(el)%60).padStart(2,'0');
-  $('sb-sub').className='sb-sublabel '+m.sCls;
-  $('sb-sub').textContent=cs.sublabel||'';
-
+  $('sb-sub').className='sb-sublabel '+m.sCls; $('sb-sub').textContent=cs.sublabel||'';
   let ww=$('wbar-wrap');
-  if (cs.wdPct!==null) {
+  if(cs.wdPct!==null){
     ww.style.display='block';
-    let fill=$('wbar-fill');
-    fill.style.width=cs.wdPct+'%';
-    fill.className='wbar-fill wbar-fill-'+(cs.wbarColor||'blue');
+    $('wbar-fill').style.width=cs.wdPct+'%'; $('wbar-fill').className='wbar-fill wbar-fill-'+(cs.wbarColor||'blue');
     $('wbar-l1').textContent=Math.round(cs.elapsed)+' min';
     $('wbar-l2').textContent='Ideal: '+cs.wdIdeal+' min';
     $('wbar-l3').textContent='Máx: '+cs.wdMax+' min';
-  } else { ww.style.display='none'; }
-
+  } else ww.style.display='none';
   let cp=$('copilot');
-  if (cs.copilot) {
-    cp.style.display='block';
-    cp.className='copilot cp-'+cs.copilot.type;
-    $('cp-title').textContent=cs.copilot.title;
-    $('cp-body').textContent=cs.copilot.body;
-    $('cp-hl').textContent=cs.copilot.hl;
-  } else { cp.style.display='none'; }
+  if(cs.copilot){cp.style.display='block';cp.className='copilot cp-'+cs.copilot.type;$('cp-title').textContent=cs.copilot.title;$('cp-body').textContent=cs.copilot.body;$('cp-hl').textContent=cs.copilot.hl;}
+  else cp.style.display='none';
 
+  // Rescue card
+  let rc=$('rescue-card');
+  let sns=getShortNapState();
+  if(sns && !S.shortNapWindow){
+    rc.style.display='block';
+    let minsLeft=Math.max(0,Math.round(12-sns.minSinceWake));
+    if(!sns.rescueOver){
+      rc.className='rescue-card';
+      rc.innerHTML=`<div class="rescue-title">🚨 Siesta corta — intenta el rescate</div>
+        <div class="rescue-body">Solo durmió <strong>${sns.dur} min</strong> (menos de 45). Intenta dormirla en brazos ahora — chupón, shh-shh, contacto con el pecho. Tienes hasta <strong>${minsLeft} min</strong> para intentarlo.</div>
+        <div class="rescue-timer">⏱ ${minsLeft} min restantes</div>
+        <button class="rescue-btn" onclick="rescueFailed()"><i class="ti ti-x"></i> El rescate falló — acortar ventana</button>`;
+    } else {
+      rc.className='rescue-card rescue-ok';
+      rc.innerHTML=`<div class="rescue-title">⚠ Rescate no logrado</div>
+        <div class="rescue-body">No se pudo rescatar la siesta. La bebé solo cargó <strong>${sns.dur} min</strong> de batería — no aguantará la ventana normal. Acorta la próxima ventana a <strong>45–55 min</strong>.</div>
+        <button class="rescue-btn" onclick="rescueFailed()"><i class="ti ti-clock"></i> Acortar ventana a 50 min</button>`;
+    }
+  } else { rc.style.display='none'; }
   let btn=$('main-btn');
-  if (S.sleeping) {
-    btn.className='btn-main btn-wake';
-    btn.innerHTML='<i class="ti ti-sun"></i> Despertó — registrar ahora';
-  } else {
-    btn.className='btn-main btn-sleep';
-    btn.innerHTML='<i class="ti ti-moon"></i> Se durmió — registrar ahora';
-  }
-  renderTimeline();
-  syncManualTime();
+  if(S.sleeping){btn.className='btn-main btn-wake';btn.innerHTML='<i class="ti ti-sun"></i> Despertó — registrar ahora';}
+  else{btn.className='btn-main btn-sleep';btn.innerHTML='<i class="ti ti-moon"></i> Se durmió — registrar ahora';}
+  renderTimeline(); syncManualTime();
 }
 
-function renderTimeline() {
-  let n=now(), t=getTarget();
-  let rows=[];
-
-  rows.push({
-    dot:'d-sun',line:'l-sun',pulse:false,
-    time:clk(S.dayStart),
-    desc:'Despertó de la noche · primera ventana activa',
-    tag:'morning',tagLabel:'Inicio del día',noLine:false
-  });
-
-  S.naps.forEach((np,i)=>{
-    let isLast=i===S.naps.length-1;
-    let dur=np.end?Math.round(minDiff(np.start,np.end)):null;
-    let isActive=!np.end&&S.sleeping;
-    let isMicro=np.isMicro;
-    let isTooShort=dur!==null&&!isMicro&&dur<45;
-
-    rows.push({
-      dot:'d-green',line:'l-green',pulse:isActive,
-      time:clk(np.start)+(np.end?' – '+clk(np.end):' – ahora'),
+function renderTimeline(){
+  let n=now().getTime(), t=getTarget(), naps=S.naps||[], rows=[];
+  rows.push({dot:'d-sun',line:'l-sun',pulse:false,time:clk(S.dayStart),desc:'Despertó de la noche · primera ventana activa',tag:'morning',tagLabel:'Inicio del día',noLine:false});
+  naps.forEach((np,i)=>{
+    let isLast=i===naps.length-1;
+    let dur=np.end?Math.round((new Date(np.end)-new Date(np.start))/60000):null;
+    let isActive=!np.end&&S.sleeping, isMicro=np.isMicro, short=dur!==null&&!isMicro&&dur<45;
+    rows.push({dot:'d-green',line:'l-green',pulse:isActive,time:clk(np.start)+(np.end?' – '+clk(np.end):' – ahora'),
       desc:(isMicro?'Micro-siesta':'Siesta '+(i+1))+(dur?' · '+fmtMin(dur):isActive?' · en curso...':''),
-      tag:isActive?'sleep-active':isTooShort?'short':'done',
-      tagLabel:isActive?'Durmiendo':isTooShort?'⚠ Menos de 45 min':(isMicro?fmtMin(dur):fmtMin(dur)),
-      noLine:false
-    });
-
-    if (np.end) {
-      let wakeIsNow=isLast&&!S.sleeping;
-      rows.push({
-        dot:wakeIsNow?'d-active d-pulse':'d-blue',
-        line:'l-blue',pulse:false,
-        time:clk(np.end),
-        desc:'Despertó · ventana de despierto'+(wakeIsNow?' activa':''),
-        tag:wakeIsNow?'active':'done',
-        tagLabel:wakeIsNow?'Ahora mismo':'Completada',
-        noLine:false
-      });
+      tag:isActive?'sleep-active':short?'short':'done',tagLabel:isActive?'Durmiendo':short?'⚠ Menos de 45 min':fmtMin(dur),noLine:false});
+    if(np.end){
+      let win=isLast&&!S.sleeping;
+      let wdDur = null;
+      if(!win){
+        let nextNap = naps[i+1];
+        if(nextNap) wdDur = Math.round((new Date(nextNap.start)-new Date(np.end))/60000);
+      } else {
+        wdDur = Math.round((n-new Date(np.end).getTime())/60000);
+      }
+      let wdTxt = wdDur !== null && wdDur > 0 ? 'Despierta '+fmtMin(wdDur) : win ? 'Ventana activa' : 'Ventana de despierto';
+      rows.push({dot:win?'d-active d-pulse':'d-blue',line:'l-blue',pulse:false,time:clk(np.end),
+        desc:'Despertó · '+wdTxt,tag:win?'active':'done',tagLabel:win?'Ahora mismo':'Completada',noLine:false});
     }
-
-    if (isLast) {
-      if (!S.sleeping&&shouldShowMicro()) {
-        let microAt=addMin(t.min,-115);
-        let minToMicro=minDiff(n,microAt);
-        if (minToMicro<=90&&minToMicro>-120) {
-          let isPast=n>microAt;
-          rows.push({
-            dot:isPast?'d-red':'d-amber',
-            line:isPast?'l-red':'l-amber',
-            pulse:!isPast,
-            time:clk(microAt),
-            desc:'Siesta de emergencia (20–30 min)',
-            tag:isPast?'warn':'micro',
-            tagLabel:isPast?'¡Ya pasó!':'Pendiente',
-            noLine:false
-          });
-        }
+    if(isLast){
+      if(!S.sleeping&&shouldShowMicro()){
+        let ma=addMin(t.min,-115).getTime(), mtm=(ma-n)/60000;
+        if(mtm<=90&&mtm>-120){let ip=n>ma;rows.push({dot:ip?'d-red':'d-amber',line:ip?'l-red':'l-amber',pulse:!ip,time:clk(ma),desc:'Siesta de emergencia (20–30 min)',tag:ip?'warn':'micro',tagLabel:ip?'¡Ya pasó!':'Pendiente',noLine:false});}
       }
-      if (shouldShowBath()) {
-        rows.push({
-          dot:'d-purple',line:'',pulse:false,
-          time:clk(addMin(t.min,-50))+' · Baño',
-          desc:'Dormir entre '+clk(t.min)+' – '+clk(t.max),
-          tag:'night',tagLabel:'Meta de noche',noLine:true
-        });
-      }
+      if(shouldShowBath()) rows.push({dot:'d-purple',line:'',pulse:false,time:clk(addMin(t.min,-50))+' · Baño',desc:'Dormir entre '+clk(t.min)+' – '+clk(t.max),tag:'night',tagLabel:'Meta de noche',noLine:true});
     }
   });
-
-  if (S.naps.length===0) {
-    if (shouldShowMicro()) {
-      let microAt=addMin(t.min,-115);
-      let minToMicro=minDiff(n,microAt);
-      if (minToMicro<=90&&minToMicro>-120) {
-        let isPast=n>microAt;
-        rows.push({dot:isPast?'d-red':'d-amber',line:isPast?'l-red':'l-amber',pulse:!isPast,
-          time:clk(microAt),desc:'Siesta de emergencia (20–30 min)',
-          tag:isPast?'warn':'micro',tagLabel:isPast?'¡Ya pasó!':'Pendiente',noLine:false});
-      }
-    }
-    if (shouldShowBath()) {
-      rows.push({dot:'d-purple',line:'',pulse:false,
-        time:clk(addMin(t.min,-50))+' · Baño',desc:'Dormir entre '+clk(t.min)+' – '+clk(t.max),
-        tag:'night',tagLabel:'Meta de noche',noLine:true});
-    }
+  if(naps.length===0){
+    if(shouldShowMicro()){let ma=addMin(t.min,-115).getTime(),mtm=(ma-n)/60000;if(mtm<=90&&mtm>-120){let ip=n>ma;rows.push({dot:ip?'d-red':'d-amber',line:ip?'l-red':'l-amber',pulse:!ip,time:clk(ma),desc:'Siesta de emergencia (20–30 min)',tag:ip?'warn':'micro',tagLabel:ip?'¡Ya pasó!':'Pendiente',noLine:false});}}
+    if(shouldShowBath()) rows.push({dot:'d-purple',line:'',pulse:false,time:clk(addMin(t.min,-50))+' · Baño',desc:'Dormir entre '+clk(t.min)+' – '+clk(t.max),tag:'night',tagLabel:'Meta de noche',noLine:true});
   }
-
-  let html='';
-  rows.forEach(r=>{
-    html+=`<div class="tl-row">
-      <div class="tl-left">
-        <div class="tl-dot ${r.dot}${r.pulse?' d-pulse':''}"></div>
-        ${r.noLine?'':`<div class="tl-line ${r.line||''}"></div>`}
-      </div>
-      <div class="tl-content">
-        <div class="tl-time">${r.time}</div>
-        <div class="tl-desc">${r.desc}</div>
-        <span class="tl-tag tag-${r.tag}">${r.tagLabel}</span>
-      </div>
-    </div>`;
-  });
-  $('tl').innerHTML=html;
+  $('tl').innerHTML=rows.map(r=>`<div class="tl-row"><div class="tl-left"><div class="tl-dot ${r.dot}${r.pulse?' d-pulse':''}"></div>${r.noLine?'':`<div class="tl-line ${r.line||''}"></div>`}</div><div class="tl-content"><div class="tl-time">${r.time}</div><div class="tl-desc">${r.desc}</div><span class="tl-tag tag-${r.tag}">${r.tagLabel}</span></div></div>`).join('');
 }
 
-function setDayStart() {
-  let val=$('morning-time').value;
-  if (!val) return;
-  let [h,m]=val.split(':').map(Number);
-  let d=new Date(); d.setHours(h,m,0,0);
-  S.dayStart=d; S.wakeTime=null;
-  updateUI();
-}
-function editDayStart() { S.dayStart=null; updateUI(); }
-function handleMain() {
-  let n=now();
-  if (S.sleeping) {
-    if (S.naps.length) S.naps[S.naps.length-1].end=n;
-    S.sleeping=false; S.wakeTime=n;
-  } else {
-    S.sleepStart=n; S.sleeping=true;
-    S.naps.push({start:n,end:null,isMicro:false});
-  }
-  updateUI();
-}
-function applyManual(type) {
-  let val=$('manual-time').value;
-  if (!val) return;
-  let [h,m]=val.split(':').map(Number);
-  let d=new Date(); d.setHours(h,m,0,0);
-  if (type==='sleep') {
-    S.sleepStart=d; S.sleeping=true;
-    S.naps.push({start:d,end:null,isMicro:false});
-  } else {
-    if (S.sleeping&&S.naps.length) S.naps[S.naps.length-1].end=d;
-    S.sleeping=false; S.wakeTime=d;
-  }
-  updateUI();
-}
-function syncMorningTime() {
-  let n=now();
-  $('morning-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
-}
-function syncManualTime() {
-  let n=now();
-  $('manual-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
-}
-function resetDay() {
-  if (!confirm('¿Reiniciar el día?')) return;
-  S={dayStart:null,sleeping:false,sleepStart:null,wakeTime:null,naps:[]};
-  updateUI();
-}
-
+window.rescueFailed=function(){S.shortNapWindow=true;S.shortNapHandled=true;saveState();};
+window.setDayStart=function(){let val=$('morning-time').value;if(!val)return;let[h,m]=val.split(':').map(Number);let d=new Date();d.setHours(h,m,0,0);S={dayStart:d.getTime(),sleeping:false,sleepStart:null,wakeTime:null,naps:[]};saveState();};
+window.editDayStart=function(){S.dayStart=null;saveState();};
+window.handleMain=function(){let n=now().getTime();if(!S.naps)S.naps=[];if(S.sleeping){S.naps[S.naps.length-1].end=n;S.sleeping=false;S.wakeTime=n;S.shortNapWindow=false;S.shortNapHandled=false;}else{S.sleepStart=n;S.sleeping=true;S.naps.push({start:n,end:null,isMicro:false});}saveState();};
+window.applyManual=function(type){let val=$('manual-time').value;if(!val)return;let[h,m]=val.split(':').map(Number);let d=new Date();d.setHours(h,m,0,0);if(!S.naps)S.naps=[];if(type==='sleep'){S.sleepStart=d.getTime();S.sleeping=true;S.naps.push({start:d.getTime(),end:null,isMicro:false});}else{if(S.sleeping&&S.naps.length)S.naps[S.naps.length-1].end=d.getTime();S.sleeping=false;S.wakeTime=d.getTime();S.shortNapWindow=false;S.shortNapHandled=false;}saveState();};
+window.resetDay=function(){if(!confirm('¿Reiniciar el día? Esto borrará todos los registros de hoy.'))return;S={dayStart:null,sleeping:false,sleepStart:null,wakeTime:null,naps:[]};saveState();};
+function syncMorningTime(){let n=now();$('morning-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
+function syncManualTime(){let n=now();$('manual-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
 syncMorningTime();
-updateUI();
-setInterval(updateUI,15000);
+setInterval(updateUI,5000);
 </script>
 </body>
 </html>
